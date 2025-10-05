@@ -1,224 +1,446 @@
-# 🔐 Password Vault - Secure Password Manager# 🔐 Password Vault# 🔐 Password Vault - Secure Password Manager
+# 🔐 Password Vault# 🔐 Password Vault - Secure Password Manager# 🔐 Password Vault# 🔐 Password Vault - Secure Password Manager
 
 
 
-A secure, full-stack password manager with client-side encryption, built with Next.js, PostgreSQL, and modern web technologies.
+A secure password manager with **client-side AES-256 encryption**. Your passwords are encrypted in the browser before being stored—zero-knowledge architecture means the server never sees your plaintext passwords.
 
 
 
-![Next.js](https://img.shields.io/badge/Next.js-15.5.4-black?style=flat&logo=next.js)A secure, full-stack password manager with client-side encryption, built with Next.js, PostgreSQL, and modern web technologies.A fast, privacy-first password manager built with Next.js 15, TypeScript, MongoDB, and client-side encryption.
+![Next.js](https://img.shields.io/badge/Next.js-15.5.4-black?style=flat&logo=next.js)A secure, full-stack password manager with client-side encryption, built with Next.js, PostgreSQL, and modern web technologies.
 
 ![TypeScript](https://img.shields.io/badge/TypeScript-5.0-blue?style=flat&logo=typescript)
 
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-Neon-316192?style=flat&logo=postgresql)
 
-![License](https://img.shields.io/badge/License-MIT-green?style=flat)
 
-![Next.js](https://img.shields.io/badge/Next.js-15.5.4-black?style=flat&logo=next.js)## 🌟 Features
+
+---![Next.js](https://img.shields.io/badge/Next.js-15.5.4-black?style=flat&logo=next.js)A secure, full-stack password manager with client-side encryption, built with Next.js, PostgreSQL, and modern web technologies.A fast, privacy-first password manager built with Next.js 15, TypeScript, MongoDB, and client-side encryption.
+
+
+
+## ✨ Features![TypeScript](https://img.shields.io/badge/TypeScript-5.0-blue?style=flat&logo=typescript)
+
+
+
+- 🔒 **Client-Side AES-256 Encryption** - Passwords encrypted in browser before storage![PostgreSQL](https://img.shields.io/badge/PostgreSQL-Neon-316192?style=flat&logo=postgresql)
+
+- 🎲 **Password Generator** - Customizable strong password generation
+
+- 🌙 **Dark Mode** - Persistent theme preference![License](https://img.shields.io/badge/License-MIT-green?style=flat)
+
+- 📥📤 **Encrypted Export/Import** - Secure vault backups
+
+- 🔐 **Secure Auth** - bcrypt + NextAuth.js![Next.js](https://img.shields.io/badge/Next.js-15.5.4-black?style=flat&logo=next.js)## 🌟 Features
+
+- ⚡ **Fast** - Next.js 15 with Turbopack
+
+---
 
 ---
 
 ![TypeScript](https://img.shields.io/badge/TypeScript-5.0-blue?style=flat&logo=typescript)
 
+## 🔐 Encryption: Why AES-256?
+
 ## ✨ Features
+
+We use **CryptoJS** with **AES-256** (Advanced Encryption Standard) for client-side encryption.
 
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-Neon-316192?style=flat&logo=postgresql)- **Strong Password Generator**: Create cryptographically secure passwords with customizable options
 
+### How It Works
+
 - 🔒 **End-to-End Encryption** - AES-256 encryption for all passwords
-
-- 🎲 **Password Generator** - Generate strong, customizable passwords![License](https://img.shields.io/badge/License-MIT-green?style=flat)  - Adjustable length (8-32 characters)
-
-- 🌙 **Dark Mode** - Beautiful UI with persistent theme preference
-
-- 📥📤 **Encrypted Export/Import** - Backup and restore your vault securely  - Include/exclude uppercase, lowercase, numbers, and symbols
-
-- 🔐 **Secure Authentication** - NextAuth.js with bcrypt password hashing
-
-- 🗄️ **PostgreSQL Database** - Powered by Neon serverless PostgreSQL
-
-- ⚡ **Fast & Modern** - Built with Next.js 15 and Turbopack
-
-- 📱 **Responsive Design** - Works seamlessly on all devices---
-
-
-
----## ✨ Features
-
-
-
-## 🔐 Encryption & Security- 🔒 **End-to-End Encryption** - AES-256 encryption for all passwords
-
-- 🎲 **Password Generator** - Generate strong, customizable passwords
-
-### Cryptographic Algorithm- 🌙 **Dark Mode** - Beautiful UI with persistent theme preference
-
-- 📥📤 **Encrypted Export/Import** - Backup and restore your vault securely
-
-This application uses **AES-256** (Advanced Encryption Standard) for encrypting password vault data.- 🔐 **Secure Authentication** - NextAuth.js with bcrypt password hashing
-
-- 🗄️ **PostgreSQL Database** - Powered by Neon serverless PostgreSQL
-
-#### How It Works:- ⚡ **Fast & Modern** - Built with Next.js 15 and Turbopack
-
-- 📱 **Responsive Design** - Works seamlessly on all devices
 
 ```typescript
 
-// 1. Key Generation (SHA-256 Hash)---
+// 1. Generate user-specific key using SHA-256- 🎲 **Password Generator** - Generate strong, customizable passwords![License](https://img.shields.io/badge/License-MIT-green?style=flat)  - Adjustable length (8-32 characters)
 
-const encryptionKey = SHA256(userEmail + clientSecret)
+const key = SHA256(userEmail + clientSecret)
 
-## 🔐 Encryption & Security
+- 🌙 **Dark Mode** - Beautiful UI with persistent theme preference
 
-// 2. Encryption (AES-256)
+// 2. Encrypt data in browser (AES-256)
 
-const encrypted = AES.encrypt(passwordData, encryptionKey)### Cryptographic Algorithm
-
-
-
-// 3. Decryption (AES-256)This application uses **AES-256** (Advanced Encryption Standard) for encrypting password vault data.
-
-const decrypted = AES.decrypt(encryptedData, encryptionKey)
-
-```#### How It Works:
+const encrypted = AES.encrypt(passwordData, key)- 📥📤 **Encrypted Export/Import** - Backup and restore your vault securely  - Include/exclude uppercase, lowercase, numbers, and symbols
 
 
 
-**Why CryptoJS with AES-256?**```typescript
+// 3. Store encrypted blob in database- 🔐 **Secure Authentication** - NextAuth.js with bcrypt password hashing
 
-// 1. Key Generation (SHA-256 Hash)
+// Server never sees plaintext!
 
-1. **Zero-Knowledge Architecture**: The server never sees plaintext passwords. All encryption/decryption happens in the browser.const encryptionKey = SHA256(userEmail + clientSecret)
+- 🗄️ **PostgreSQL Database** - Powered by Neon serverless PostgreSQL
 
-2. **Industry Standard**: AES-256 is a NIST-approved encryption standard used by governments and enterprises worldwide.
+// 4. Decrypt on retrieval (client-side only)
 
-3. **User-Specific Keys**: Each user's vault items are encrypted with a key derived from their email and a client-side secret, ensuring data isolation.// 2. Encryption (AES-256)
+const decrypted = AES.decrypt(encrypted, key)- ⚡ **Fast & Modern** - Built with Next.js 15 and Turbopack
 
-const encrypted = AES.encrypt(passwordData, encryptionKey)
+```
 
-### Security Architecture
+- 📱 **Responsive Design** - Works seamlessly on all devices---
 
-// 3. Decryption (AES-256)
-
-| Layer | Technology | Purpose |const decrypted = AES.decrypt(encryptedData, encryptionKey)
-
-|-------|-----------|---------|```
-
-| **User Passwords** | bcrypt | Secure password hashing for authentication |
-
-| **Vault Data** | AES-256 | Client-side encryption of stored passwords |**Why CryptoJS with AES-256?**
-
-| **Transport** | HTTPS | Secure data transmission |
-
-| **Database** | PostgreSQL | Encrypted data storage |1. **Zero-Knowledge Architecture**: The server never sees plaintext passwords. All encryption/decryption happens in the browser.
-
-| **Session** | JWT | Secure session management |2. **Industry Standard**: AES-256 is a NIST-approved encryption standard used by governments and enterprises worldwide.
-
-3. **User-Specific Keys**: Each user's vault items are encrypted with a key derived from their email and a client-side secret, ensuring data isolation.
-
----
-
-### Security Architecture
-
-## 📦 Tech Stack
-
-| Layer | Technology | Purpose |
-
-### Frontend|-------|-----------|---------|
-
-- **Next.js 15** - React framework with App Router| **User Passwords** | bcrypt | Secure password hashing for authentication |
-
-- **TypeScript** - Type-safe development| **Vault Data** | AES-256 | Client-side encryption of stored passwords |
-
-- **Tailwind CSS 4** - Utility-first styling| **Transport** | HTTPS | Secure data transmission |
-
-- **NextAuth.js 5** - Authentication| **Database** | PostgreSQL | Encrypted data storage |
-
-| **Session** | JWT | Secure session management |
-
-### Backend
-
-- **Next.js API Routes** - Serverless API---
-
-- **PostgreSQL** - Relational database (Neon)
-
-- **Drizzle ORM** - Type-safe database queries## 📦 Tech Stack
+### Why AES-256?
 
 
 
-### Security & Encryption### Frontend
+✅ **Zero-Knowledge**: Server never sees plaintext passwords  
 
-- **CryptoJS** - AES-256 encryption- **Next.js 15** - React framework with App Router
+✅ **Industry Standard**: NIST-approved, used by governments/enterprises  ---## ✨ Features
 
-- **bcrypt** - Password hashing- **TypeScript** - Type-safe development
+✅ **User-Specific Keys**: Each user's data encrypted with unique key  
 
-- **NextAuth.js** - Session management- **Tailwind CSS 4** - Utility-first styling
+✅ **Military-Grade**: 256-bit encryption (2²⁵⁶ possible keys)  
 
-- **NextAuth.js 5** - Authentication
 
----
 
-### Backend
+---## 🔐 Encryption & Security- 🔒 **End-to-End Encryption** - AES-256 encryption for all passwords
 
-## 📋 Prerequisites- **Next.js API Routes** - Serverless API
 
-- **PostgreSQL** - Relational database (Neon)
 
-- Node.js 20+ installed- **Drizzle ORM** - Type-safe database queries
+## 🛠️ Tech Stack- 🎲 **Password Generator** - Generate strong, customizable passwords
 
-- A Neon.tech account (free tier available)
 
-- Git installed### Security & Encryption
 
-- **CryptoJS** - AES-256 encryption
+**Frontend**### Cryptographic Algorithm- 🌙 **Dark Mode** - Beautiful UI with persistent theme preference
 
----- **bcrypt** - Password hashing
+- Next.js 15 (App Router)
 
-- **NextAuth.js** - Session management
+- TypeScript- 📥📤 **Encrypted Export/Import** - Backup and restore your vault securely
 
-## 🚀 Quick Start
+- Tailwind CSS 4
 
----
+- React 19This application uses **AES-256** (Advanced Encryption Standard) for encrypting password vault data.- 🔐 **Secure Authentication** - NextAuth.js with bcrypt password hashing
 
-### 1. Clone the Repository
 
-## 📋 Prerequisites
+
+**Backend**- 🗄️ **PostgreSQL Database** - Powered by Neon serverless PostgreSQL
+
+- Next.js API Routes
+
+- PostgreSQL (Neon serverless)#### How It Works:- ⚡ **Fast & Modern** - Built with Next.js 15 and Turbopack
+
+- Drizzle ORM
+
+- 📱 **Responsive Design** - Works seamlessly on all devices
+
+**Security**
+
+- **CryptoJS** - AES-256 encryption```typescript
+
+- **bcrypt** - Password hashing
+
+- **NextAuth.js 5** - Authentication// 1. Key Generation (SHA-256 Hash)---
+
+- **Rate limiting** - 100 req/15min
+
+- **Security headers** - CSP, HSTS, X-Frame-Optionsconst encryptionKey = SHA256(userEmail + clientSecret)
+
+
+
+---## 🔐 Encryption & Security
+
+
+
+## 🚀 Quick Start// 2. Encryption (AES-256)
+
+
+
+### 1. Installconst encrypted = AES.encrypt(passwordData, encryptionKey)### Cryptographic Algorithm
+
+
 
 ```bash
 
-git clone <your-repo-url>- Node.js 20+ installed
+git clone <repo-url>
 
-cd password-vault- A Neon.tech account (free tier available)
-
-```- Git installed
-
-
-
-### 2. Install Dependencies### Encryption Flow
-
-
-
-```bash## 🚀 Getting Started
+cd password-vault// 3. Decryption (AES-256)This application uses **AES-256** (Advanced Encryption Standard) for encrypting password vault data.
 
 npm install
 
-``````
+```const decrypted = AES.decrypt(encryptedData, encryptionKey)
 
 
+
+### 2. Environment Variables```#### How It Works:
+
+
+
+Create `.env.local`:
+
+
+
+```env**Why CryptoJS with AES-256?**```typescript
+
+DATABASE_URL=postgresql://user:pass@host/db?sslmode=require
+
+NEXTAUTH_SECRET=<generate-with: openssl rand -base64 32>// 1. Key Generation (SHA-256 Hash)
+
+NEXTAUTH_URL=http://localhost:3000
+
+NEXT_PUBLIC_ENCRYPTION_SECRET=<generate-with: openssl rand -base64 32>1. **Zero-Knowledge Architecture**: The server never sees plaintext passwords. All encryption/decryption happens in the browser.const encryptionKey = SHA256(userEmail + clientSecret)
+
+```
+
+2. **Industry Standard**: AES-256 is a NIST-approved encryption standard used by governments and enterprises worldwide.
+
+### 3. Database Setup
+
+3. **User-Specific Keys**: Each user's vault items are encrypted with a key derived from their email and a client-side secret, ensuring data isolation.// 2. Encryption (AES-256)
+
+```bash
+
+npm run db:pushconst encrypted = AES.encrypt(passwordData, encryptionKey)
+
+```
+
+### Security Architecture
+
+### 4. Run
+
+// 3. Decryption (AES-256)
+
+```bash
+
+npm run dev| Layer | Technology | Purpose |const decrypted = AES.decrypt(encryptedData, encryptionKey)
+
+# Open http://localhost:3000
+
+```|-------|-----------|---------|```
+
+
+
+---| **User Passwords** | bcrypt | Secure password hashing for authentication |
+
+
+
+## 📖 How to Use| **Vault Data** | AES-256 | Client-side encryption of stored passwords |**Why CryptoJS with AES-256?**
+
+
+
+### 1. **Sign Up/In**| **Transport** | HTTPS | Secure data transmission |
+
+Create account → Passwords hashed with bcrypt
+
+| **Database** | PostgreSQL | Encrypted data storage |1. **Zero-Knowledge Architecture**: The server never sees plaintext passwords. All encryption/decryption happens in the browser.
+
+### 2. **Generate Password**
+
+- Customize length (8-32 chars)| **Session** | JWT | Secure session management |2. **Industry Standard**: AES-256 is a NIST-approved encryption standard used by governments and enterprises worldwide.
+
+- Toggle uppercase, lowercase, numbers, symbols
+
+- Exclude similar characters option3. **User-Specific Keys**: Each user's vault items are encrypted with a key derived from their email and a client-side secret, ensuring data isolation.
+
+
+
+### 3. **Store Passwords**---
+
+- Add title, username, password, URL, notes
+
+- **Data encrypted in browser** before saving### Security Architecture
+
+- Only encrypted blob stored in database
+
+## 📦 Tech Stack
+
+### 4. **Search & Manage**
+
+- Real-time search| Layer | Technology | Purpose |
+
+- Copy to clipboard (auto-clears after 15s)
+
+- Edit/delete items### Frontend|-------|-----------|---------|
+
+
+
+### 5. **Export/Import**- **Next.js 15** - React framework with App Router| **User Passwords** | bcrypt | Secure password hashing for authentication |
+
+- Export: Encrypted JSON backup
+
+- Import: Restore from backup- **TypeScript** - Type-safe development| **Vault Data** | AES-256 | Client-side encryption of stored passwords |
+
+- Files are **encrypted** and user-specific
+
+- **Tailwind CSS 4** - Utility-first styling| **Transport** | HTTPS | Secure data transmission |
+
+### 6. **Dark Mode**
+
+Toggle 🌙/☀️ - preference saved in localStorage- **NextAuth.js 5** - Authentication| **Database** | PostgreSQL | Encrypted data storage |
+
+
+
+---| **Session** | JWT | Secure session management |
+
+
+
+## 🗄️ Database Schema### Backend
+
+
+
+```sql- **Next.js API Routes** - Serverless API---
+
+-- Users: Authentication
+
+CREATE TABLE users (- **PostgreSQL** - Relational database (Neon)
+
+  id UUID PRIMARY KEY,
+
+  email TEXT UNIQUE NOT NULL,- **Drizzle ORM** - Type-safe database queries## 📦 Tech Stack
+
+  password TEXT NOT NULL,  -- bcrypt hashed
+
+  created_at TIMESTAMP
+
+);
+
+### Security & Encryption### Frontend
+
+-- Vault Items: Encrypted passwords
+
+CREATE TABLE vault_items (- **CryptoJS** - AES-256 encryption- **Next.js 15** - React framework with App Router
+
+  id UUID PRIMARY KEY,
+
+  user_id UUID REFERENCES users(id) ON DELETE CASCADE,- **bcrypt** - Password hashing- **TypeScript** - Type-safe development
+
+  encrypted_data TEXT NOT NULL,  -- AES-256 encrypted JSON
+
+  created_at TIMESTAMP,- **NextAuth.js** - Session management- **Tailwind CSS 4** - Utility-first styling
+
+  updated_at TIMESTAMP
+
+);- **NextAuth.js 5** - Authentication
+
+```
+
+---
+
+`encrypted_data` contains:
+
+```json### Backend
+
+{
+
+  "title": "encrypted",## 📋 Prerequisites- **Next.js API Routes** - Serverless API
+
+  "username": "encrypted",
+
+  "password": "encrypted",- **PostgreSQL** - Relational database (Neon)
+
+  "url": "encrypted",
+
+  "notes": "encrypted"- Node.js 20+ installed- **Drizzle ORM** - Type-safe database queries
+
+}
+
+```- A Neon.tech account (free tier available)
+
+
+
+---- Git installed### Security & Encryption
+
+
+
+## 🌐 Deploy- **CryptoJS** - AES-256 encryption
+
+
+
+### Vercel + Neon (Recommended)---- **bcrypt** - Password hashing
+
+
+
+1. **Database**: Create Neon project → Copy connection string- **NextAuth.js** - Session management
+
+2. **Deploy**: Push to GitHub → Import in Vercel
+
+3. **Env Vars**: Add in Vercel dashboard## 🚀 Quick Start
+
+4. **Init DB**: `npm run db:push`
+
+---
+
+📚 Full guide: [DEPLOYMENT.md](DEPLOYMENT.md)
+
+### 1. Clone the Repository
+
+---
+
+## 📋 Prerequisites
+
+## 🔒 Security Features
+
+```bash
+
+| Feature | Implementation |
+
+|---------|---------------|git clone <your-repo-url>- Node.js 20+ installed
+
+| Encryption | AES-256 (client-side) |
+
+| Password Hashing | bcrypt (10 rounds) |cd password-vault- A Neon.tech account (free tier available)
+
+| Sessions | JWT with NextAuth.js |
+
+| Rate Limiting | 100 req/15min |```- Git installed
+
+| Headers | CSP, HSTS, X-Frame-Options |
+
+| Transport | HTTPS in production |
+
+
+
+---### 2. Install Dependencies### Encryption Flow
+
+
+
+## 📜 Scripts
+
+
+
+```bash```bash## 🚀 Getting Started
+
+npm run dev      # Development server
+
+npm run build    # Production buildnpm install
+
+npm run start    # Production server
+
+npm run db:push  # Sync database schema``````
+
+```
+
+
+
+---
 
 ### 3. Set Up Environment Variables┌─────────────┐### 1. Clone the Repository
 
+## 📚 Documentation
 
 
-Create a `.env.local` file in the root directory:│ User Login  │
+
+- **[DEPLOYMENT.md](DEPLOYMENT.md)** - Vercel + Neon deployment guide
+
+- **[PERFORMANCE.md](PERFORMANCE.md)** - Optimization detailsCreate a `.env.local` file in the root directory:│ User Login  │
+
+- **[PRODUCTION-CHECKLIST.md](PRODUCTION-CHECKLIST.md)** - Pre-launch checklist
 
 
+
+---
 
 ```env└──────┬──────┘```bash
 
+<div align="center">
+
 # PostgreSQL Database (Neon.tech)
 
+**Made with ❤️ by Deepak**
+
 DATABASE_URL=postgresql://user:pass@host/db?sslmode=require       │git clone <your-repo-url>
+
+</div>
 
 
 
